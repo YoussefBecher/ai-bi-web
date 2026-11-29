@@ -1,4 +1,4 @@
-﻿import type { Sale, SaleInput } from './types'
+import type { Sale, SaleInput } from './types'
 
 const API_URL: string = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000'
 
@@ -40,4 +40,4 @@ export const updateSale = (id: string, v: SaleInput) =>
 
 export const deleteSale = (id: string) => request<void>(`/sales/${id}`, { method: 'DELETE' })
 
-export const deleteAllSales = () => request<void>('/sales', { method: 'DELETE' })
+export const deleteAllSales = () => request<void>('/sales?confirm=true', { method: 'DELETE' })
