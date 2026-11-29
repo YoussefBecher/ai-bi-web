@@ -11,6 +11,7 @@ Application de pilotage des ventes : tableau de bord, prévisions, alertes, assi
 ![Prévisions](docs/screenshots/previsions.png)
 ![Assistant](docs/screenshots/assistant.png)
 ![Rapport Power BI](docs/screenshots/powerbi.png)
+![API](docs/screenshots/api.png)
 
 ## Fonctionnalités
 
