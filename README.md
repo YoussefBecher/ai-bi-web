@@ -35,6 +35,7 @@ Application de pilotage des ventes : tableau de bord, prévisions, alertes, assi
 Code de l'API : https://github.com/YoussefBecher/ai-bi-api
 
 ```powershell
+git clone https://github.com/YoussefBecher/ai-bi-api.git
 cd ai-bi-api
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -47,6 +48,7 @@ L'API tourne sur http://127.0.0.1:8000 et sa documentation sur http://127.0.0.1:
 ### 2. Front
 
 ```powershell
+git clone https://github.com/YoussefBecher/ai-bi-web.git
 cd ai-bi-web
 npm install
 npm run dev
