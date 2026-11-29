@@ -77,6 +77,54 @@ Dates acceptées : `AAAA-MM-JJ` ou `JJ/MM/AAAA`.
 | PUT | `/sales/{id}` | Modifier une vente |
 | DELETE | `/sales/{id}` | Supprimer une vente |
 
+## Modèle de données
+
+L'entrepôt SQLite est une constellation de faits : deux tables de faits (`fait_ventes`, `fait_objectifs`) partagent des dimensions. `dim_date` est rattachée à `dim_mois` (début de flocon). Les lignes invalides sont isolées dans la table `rejets`.
+
+```mermaid
+erDiagram
+    dim_mois ||--o{ dim_date : "mois_id"
+    dim_date ||--o{ fait_ventes : "date_id"
+    dim_produit ||--o{ fait_ventes : "produit_id"
+    dim_region ||--o{ fait_ventes : "region_id"
+    dim_mois ||--o{ fait_objectifs : "mois_id"
+    dim_region ||--o{ fait_objectifs : "region_id"
+
+    dim_mois {
+        string mois_id PK
+        int annee
+        int mois
+    }
+    dim_date {
+        int date_id PK
+        string date
+        string mois_id FK
+    }
+    dim_produit {
+        int produit_id PK
+        string produit
+        float cout_unitaire
+    }
+    dim_region {
+        int region_id PK
+        string region
+    }
+    fait_ventes {
+        string vente_id PK
+        int date_id FK
+        int produit_id FK
+        int region_id FK
+        int unites
+        float ca
+        float cout
+        float marge
+    }
+    fait_objectifs {
+        string mois_id PK
+        int region_id PK
+        float objectif_ca
+    }
+```
 ## Limites connues
 
 - Pas d'authentification : à ne pas exposer avec de vraies données.
