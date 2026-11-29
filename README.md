@@ -32,6 +32,8 @@ Application de pilotage des ventes : tableau de bord, prévisions, alertes, assi
 
 ### 1. API
 
+Code de l'API : https://github.com/YoussefBecher/ai-bi-api
+
 ```powershell
 cd ai-bi-api
 python -m venv .venv
